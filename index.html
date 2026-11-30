@@ -1,0 +1,380 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CropCare AI - Smart Crop Protection</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f3f8f1;
+  color: #203b29;
+}
+
+header {
+  background: #145c36;
+  color: white;
+  padding: 20px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+}
+
+header span {
+  font-size: 12px;
+  color: #d6ebd8;
+}
+
+main {
+  max-width: 1050px;
+  margin: auto;
+  padding: 35px 18px;
+}
+
+.hero {
+  background: linear-gradient(120deg, #d9efd8, #edf6e9);
+  padding: 40px 30px;
+  border-radius: 20px;
+  margin-bottom: 28px;
+}
+
+.hero h1 {
+  font-size: clamp(28px, 5vw, 42px);
+  margin-bottom: 15px;
+  color: #145c36;
+}
+
+.hero p {
+  line-height: 1.7;
+  color: #536b59;
+  max-width: 600px;
+}
+
+.section-title {
+  margin: 28px 0 16px;
+  font-size: 23px;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 18px;
+  box-shadow: 0 4px 20px #173d2510;
+  margin-bottom: 25px;
+}
+
+.upload-area {
+  border: 2px dashed #83ad86;
+  background: #f5faf3;
+  padding: 28px 15px;
+  text-align: center;
+  border-radius: 15px;
+  margin: 20px 0;
+}
+
+.upload-icon {
+  font-size: 48px;
+}
+
+button, .upload-label {
+  border: none;
+  background: #17683d;
+  color: white;
+  padding: 14px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: bold;
+  display: inline-block;
+  margin: 6px 4px;
+}
+
+button:hover, .upload-label:hover {
+  background: #104d2e;
+}
+
+.secondary {
+  background: #e5f1e5;
+  color: #17683d;
+}
+
+input[type=file] {
+  display: none;
+}
+
+#preview {
+  display: none;
+  width: 100%;
+  max-width: 400px;
+  max-height: 320px;
+  object-fit: contain;
+  border-radius: 12px;
+  margin: 15px auto;
+}
+
+.result {
+  display: none;
+  background: #f0f7ed;
+  border-left: 5px solid #17683d;
+  padding: 20px;
+  border-radius: 12px;
+  margin-top: 20px;
+  line-height: 1.7;
+}
+
+.notice {
+  background: #fff4d8;
+  color: #76541c;
+  padding: 13px;
+  border-radius: 10px;
+  font-size: 13px;
+  margin-top: 15px;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+}
+
+.feature {
+  background: white;
+  padding: 22px;
+  border-radius: 15px;
+}
+
+.feature h3 {
+  margin: 10px 0;
+  color: #17683d;
+}
+
+.feature p {
+  line-height: 1.6;
+  color: #68766c;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #6b796d;
+  font-size: 13px;
+}
+
+#status {
+  margin-top: 10px;
+  color: #17683d;
+  font-size: 14px;
+}
+
+@media(max-width: 600px) {
+  header {
+    padding: 17px;
+  }
+
+  main {
+    padding: 22px 14px;
+  }
+
+  .hero {
+    padding: 25px 20px;
+  }
+
+  .card {
+    padding: 18px;
+  }
+
+  button, .upload-label {
+    width: 100%;
+    margin: 6px 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🌿 CropCare AI</div>
+  <span>SMART FARMING TECHNOLOGY</span>
+</header>
+
+<main>
+
+<section class="hero">
+  <h1>Protect Your Crops with Smart Technology</h1>
+  <p>
+    Upload a plant leaf photograph and explore
+    our crop health assessment interface.
+    Our goal is to help farmers identify potential
+    crop problems earlier.
+  </p>
+</section>
+
+<h2 class="section-title">🌱 Crop Health Scanner</h2>
+
+<section class="card">
+
+  <h2>Upload Your Plant Leaf</h2>
+
+  <p style="margin-top:10px;color:#68766c">
+    Select a clear photograph of an affected leaf.
+  </p>
+
+  <div class="upload-area">
+
+    <div class="upload-icon">🍃</div>
+
+    <h3>Upload Leaf Image</h3>
+
+    <p style="margin:10px">
+      Choose an image or use your camera.
+    </p>
+
+    <label class="upload-label" for="gallery">
+      Choose Image
+    </label>
+
+    <input type="file" id="gallery" accept="image/*">
+
+    <label class="upload-label secondary"
+      for="camera">
+      Take Photo
+    </label>
+
+    <input type="file" id="camera"
+      accept="image/*" capture="environment">
+
+    <img id="preview" alt="Selected plant leaf">
+
+    <p id="status"></p>
+
+  </div>
+
+  <button onclick="analyzeLeaf()">
+    🔍 Check Crop Health
+  </button>
+
+  <div id="result" class="result">
+
+    <h3>Crop Health Assessment</h3>
+
+    <p id="resultText"></p>
+
+    <div class="notice">
+      This is a demonstration interface.
+      No AI model has analyzed this image.
+      Do not use this result to select pesticides
+      or decide treatment.
+    </div>
+
+  </div>
+
+</section>
+
+<h2 class="section-title">Our Main Features</h2>
+
+<section class="features">
+
+  <div class="feature">
+    <div style="font-size:32px">📸</div>
+    <h3>Leaf Scanning</h3>
+    <p>Capture or upload photographs of crop leaves.</p>
+  </div>
+
+  <div class="feature">
+    <div style="font-size:32px">🤖</div>
+    <h3>AI Detection</h3>
+    <p>Designed for future integration with an AI crop disease model.</p>
+  </div>
+
+  <div class="feature">
+    <div style="font-size:32px">💊</div>
+    <h3>Treatment Guidance</h3>
+    <p>Designed to provide verified crop-care recommendations.</p>
+  </div>
+
+  <div class="feature">
+    <div style="font-size:32px">👨‍🌾</div>
+    <h3>Farmer Friendly</h3>
+    <p>Simple and accessible design for farmers.</p>
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+  © 2026 CropCare AI | Smart Farming for a Better Future 🌱
+</footer>
+
+<script>
+
+const gallery = document.getElementById("gallery");
+const camera = document.getElementById("camera");
+const preview = document.getElementById("preview");
+const statusText = document.getElementById("status");
+const result = document.getElementById("result");
+
+let selectedFile = null;
+
+function showImage(event) {
+
+  const file = event.target.files[0];
+
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    statusText.textContent = "Please select an image.";
+    return;
+  }
+
+  selectedFile = file;
+
+  preview.src = URL.createObjectURL(file);
+  preview.style.display = "block";
+
+  statusText.textContent =
+    "Leaf image selected successfully.";
+
+  result.style.display = "none";
+}
+
+gallery.addEventListener("change", showImage);
+camera.addEventListener("change", showImage);
+
+function analyzeLeaf() {
+
+  if (!selectedFile) {
+    alert("Please upload a leaf image first.");
+    return;
+  }
+
+  result.style.display = "block";
+
+  document.getElementById("resultText").textContent =
+    "Your image has been uploaded successfully. " +
+    "AI disease detection is not connected yet. " +
+    "A trained image-analysis model will be needed " +
+    "to identify possible diseases.";
+
+}
+
+</script>
+
+</body>
+</html>
